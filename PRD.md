@@ -21,6 +21,7 @@ teams and no roles.
   type (book, movie, series, game), a status (planned, in progress,
   completed), a rating and a completion date.
 - **Browsing:** list one's own items newest first, filter by status, paginate.
+  Optionally sort by rating, highest or lowest first, with unrated items last.
 
 ## Business rules
 
@@ -56,8 +57,8 @@ Unanswered by the product owner; the current behaviour is noted in brackets.
    future? [No; the server sets it.]
 4. Are two items with the same title and type allowed? If not, is the
    comparison case-sensitive? [Allowed.]
-5. Does the list need a type filter, title search or sorting? Should unknown
-   query parameters be rejected? [Status filter only; unknown parameters are
+5. Does the list need a type filter or title search? Should unknown query
+   parameters be rejected? [Status filter only; unknown parameters are
    ignored.]
 6. Should logging in end older sessions, or limit their number? Are password
    change, account deletion or login rate limiting needed? [None exist.]

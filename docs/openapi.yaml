@@ -152,6 +152,10 @@ paths:
       summary: List own items
       description: >
         Lists the signed-in user's items, newest first, one page at a time.
+        With `sort=rating` the items are sorted by rating instead: items
+        without a rating come last in both directions, and items with the
+        same rating, like the unrated ones, are newest first. The status
+        filter applies before sorting, and the page is cut after it.
         Unknown query parameters are ignored.
       parameters:
         - name: status
@@ -159,6 +163,23 @@ paths:
           description: Only items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: sort
+          in: query
+          description: >
+            Sort by rating. Leave it out for the default order, newest first.
+          schema:
+            type: string
+            enum: [rating]
+        - name: order
+          in: query
+          description: >
+            Rating sort direction: `desc` is highest first, `asc` lowest
+            first. Allowed only with `sort=rating`; without it the request is
+            a `400`.
+          schema:
+            type: string
+            enum: [asc, desc]
+            default: desc
         - name: page
           in: query
           schema:
@@ -202,7 +223,10 @@ paths:
                 totalItems: 2
                 totalPages: 1
         "400":
-          description: A query parameter is invalid.
+          description: >
+            A query parameter is invalid: for example `perPage` over 100, a
+            `sort` other than `rating`, an `order` other than `asc` or
+            `desc`, or `order` without `sort=rating`.
           content:
             application/json:
               schema:
