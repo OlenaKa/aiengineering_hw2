@@ -10,6 +10,8 @@ type-checks.
 - Read `ROADMAP.md` before picking up the next task or adding a planned one.
 - Read the feature's spec in `specs/` before implementing or changing that
   feature.
+- Update `docs/openapi.yaml` in the same change whenever an endpoint's
+  request, response or errors change.
 
 ## Checks
 

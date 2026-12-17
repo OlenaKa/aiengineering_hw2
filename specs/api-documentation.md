@@ -57,6 +57,8 @@ Done when:
 
 - `/docs` and `/docs/openapi.yaml` are absent from the description itself.
 - `GET /docs/` (trailing slash) serves the same page as `GET /docs`.
+- The page's own files under `/docs/` (`swagger-ui.css`,
+  `swagger-ui-bundle.js`) return `200`.
 - Any other path under `/docs/` returns the usual
   `404 { "message": "Route not found" }`.
 - Unknown query parameters on `GET /media` are documented as ignored; unknown
