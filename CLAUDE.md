@@ -8,6 +8,8 @@ type-checks.
 - Read `PRD.md` before changing what `/media` or `/auth` accept or return, or
   before settling one of its open questions.
 - Read `ROADMAP.md` before picking up the next task or adding a planned one.
+- Read the feature's spec in `specs/` before implementing or changing that
+  feature.
 
 ## Checks
 
