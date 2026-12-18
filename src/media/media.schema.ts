@@ -34,6 +34,7 @@ export const sortOrderSchema = z.enum(["asc", "desc"]);
 export const listMediaQuerySchema = z
   .object({
     status: mediaStatusSchema.optional(),
+    type: mediaTypeSchema.optional(),
     sort: mediaSortSchema.optional(),
     order: sortOrderSchema.optional(),
     page: z.coerce.number().int().min(1).default(1),
@@ -48,6 +49,7 @@ export const mediaIdParamsSchema = z.object({
   id: z.coerce.number().int().min(1).max(2147483647),
 });
 
+export type MediaTypeValue = z.infer<typeof mediaTypeSchema>;
 export type MediaStatusValue = z.infer<typeof mediaStatusSchema>;
 export type MediaSort = z.infer<typeof mediaSortSchema>;
 export type SortOrder = z.infer<typeof sortOrderSchema>;
