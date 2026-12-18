@@ -154,8 +154,8 @@ paths:
         Lists the signed-in user's items, newest first, one page at a time.
         With `sort=rating` the items are sorted by rating instead: items
         without a rating come last in both directions, and items with the
-        same rating, like the unrated ones, are newest first. The status
-        filter applies before sorting, and the page is cut after it.
+        same rating, like the unrated ones, are newest first. The status and
+        type filters apply before sorting, and the page is cut after it.
         Unknown query parameters are ignored.
       parameters:
         - name: status
@@ -163,6 +163,13 @@ paths:
           description: Only items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: type
+          in: query
+          description: >
+            Only items of this type. One type per request: an unknown, empty
+            or repeated value is a `400`.
+          schema:
+            $ref: "#/components/schemas/MediaType"
         - name: sort
           in: query
           description: >
