@@ -35,16 +35,23 @@ Confirmed by the product owner:
 3. **Scope.** There are no other product rules or features.
 
 Current behaviour taken from the code. It is not confirmed as a product rule;
-keep it unless the product owner decides otherwise:
+keep it unless the product owner decides otherwise. Each rule names the code it
+comes from; line numbers are as of 2026-12-19 and drift as the code changes.
 
 - A new item is `planned` unless a status is given.
-- The server sets the completion date when an item first becomes completed and
-  keeps it while the item stays completed. Leaving `completed` clears both the
-  rating and the completion date.
-- A rating is optional on a completed item.
-- Title: 1–100 characters after trimming. Password: at least 8 characters.
-  Email: unique, compared in lower case.
-- List page size: 20 by default, at most 100.
+  (`src/media/media.schema.ts:14`, `src/media/completion-rule.ts:20`)
+- The server sets the completion date when an item first becomes completed
+  (`src/media/completion-rule.ts:43`) and keeps it while the item stays
+  completed (`src/media/completion-rule.ts:35-41`). Leaving `completed` clears
+  both the rating and the completion date
+  (`src/media/completion-rule.ts:22-33`).
+- A rating is optional on a completed item. (`src/media/media.schema.ts:15`,
+  `src/media/media.schema.ts:23`, `src/media/completion-rule.ts:43`)
+- Title: 1–100 characters after trimming (`src/media/media.schema.ts:7`).
+  Password: at least 8 characters (`src/auth/auth.schema.ts:7`). Email: unique
+  (`prisma/schema.prisma:26`, `src/auth/auth.service.ts:47-53`), compared in
+  lower case (`src/auth/auth.schema.ts:3`).
+- List page size: 20 by default, at most 100. (`src/media/media.schema.ts:41`)
 
 ## Open questions
 
